@@ -69,7 +69,7 @@ export default function MarketIntel({ config, contextData, setContextData }) {
   const opp = opportunityInfo(serp?.opportunityLevel);
 
   return (
-    <section className="panel intel-panel" data-impeccable-ignore="hard-offset-shadow" aria-label="Market intelligence">
+    <section className="panel intel-panel" aria-label="Market intelligence">
       <div className="intel-head">
         <div>
           <h2 className="panel-title">

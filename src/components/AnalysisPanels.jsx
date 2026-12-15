@@ -10,7 +10,7 @@ export function TopicCloud({ results, language }) {
   const sizeFor = (count) => (max === min ? 18 : 14 + ((count - min) / (max - min)) * 16);
 
   return (
-    <section className="panel analysis-panel" data-impeccable-ignore="hard-offset-shadow" aria-label="Topic cloud">
+    <section className="panel analysis-panel" aria-label="Topic cloud">
       <h2 className="panel-title">Topic cloud</h2>
       <div className="topic-cloud">
         {topics.map((topic, index) => (
@@ -34,7 +34,7 @@ export function NgramTopics({ results, language }) {
   const top = ngrams[0].count || 1;
 
   return (
-    <section className="panel analysis-panel" data-impeccable-ignore="hard-offset-shadow" aria-label="Common phrases">
+    <section className="panel analysis-panel" aria-label="Common phrases">
       <h2 className="panel-title">Common phrases</h2>
       <ul className="ngram-list">
         {ngrams.map((entry) => (
@@ -67,7 +67,7 @@ export function IntentProfile({ results }) {
   if (profile.length === 0) return null;
 
   return (
-    <section className="panel analysis-panel" data-impeccable-ignore="hard-offset-shadow" aria-label="Intent distribution">
+    <section className="panel analysis-panel" aria-label="Intent distribution">
       <h2 className="panel-title">Intent distribution</h2>
       <div className="intent-profile">
         {profile.map((entry) => {

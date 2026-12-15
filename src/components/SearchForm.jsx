@@ -44,7 +44,7 @@ export default function SearchForm({
   const update = (field) => (event) => onConfigChange(field, event.target.value);
 
   return (
-    <form className="press-form" data-impeccable-ignore="hard-offset-shadow" aria-label="Keyword search settings" onSubmit={handleSubmit}>
+    <form className="press-form" aria-label="Keyword search settings" onSubmit={handleSubmit}>
       <div className="press-form-top">
         <div className="seed-cell">
           <div className="seed-head">

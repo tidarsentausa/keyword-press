@@ -13,7 +13,7 @@ export default function Modal({ onClose, children, size = 'md', label }) {
   return (
     <div className="modal-root" role="dialog" aria-modal="true" aria-label={label}>
       <div className="modal-backdrop" onClick={onClose} />
-      <div className={`modal-card modal-${size}`} data-impeccable-ignore="hard-offset-shadow">
+      <div className={`modal-card modal-${size}`}>
         <button type="button" className="icon-btn modal-close" onClick={onClose} aria-label="Close dialog">
           <CloseIcon className="icon" />
         </button>

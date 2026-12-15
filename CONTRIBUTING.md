@@ -28,11 +28,11 @@ npm run build      # production build must succeed
 git add dist       # dist/ is tracked: commit the regenerated bundle with frontend changes
 ```
 
-Read [`AGENTS.md`](AGENTS.md) first; it documents the architecture, API contract, design rules and exact audit
-commands. Do not introduce server dependencies, CDN assets, analytics, cookies or environment-specific values
-(hostnames, IPs, personal paths). `tests/hygiene.test.js` guards the most important of these.
+Read [`AGENTS.md`](AGENTS.md) first; it documents the architecture, API contract and UI conventions. Do not
+introduce server dependencies, CDN assets, analytics, cookies or environment-specific values (hostnames, IPs,
+personal paths). `tests/hygiene.test.js` guards the most important of these.
 
-If you touch UI files, please keep the design system intact:
+If you touch UI files, keep the existing interface conventions intact:
 
 - Use the tokens in `src/styles.css` (`:root`) for every colour and font. No literal colours or font names
   in rules outside the token block.
@@ -43,7 +43,7 @@ If you touch UI files, please keep the design system intact:
 - Minimum body size 15px, functional text never below 12px. Modals, drawers and panels should be usable on a
   390px wide screen, and every interactive element needs a visible `:focus-visible` state.
 - Motion is transform and opacity only, with a `prefers-reduced-motion` fallback.
-- See `DESIGN.md` for the full system and how to run the Hallmark and Impeccable audits.
+- Run the affected screens in a browser at desktop and 390px mobile widths before opening a pull request.
 
 ## Code conventions
 

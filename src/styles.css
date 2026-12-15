@@ -1,9 +1,8 @@
-/* Hallmark · theme: Press Room (custom neubrutalist, by request) · genre: editorial · scope: app
-   posture: committed · surface: tinted · hero: workbench on a yellow slab · nav: ink masthead bar · footer: ink band with wordmark, links and share buttons */
-/* Hallmark · pre-emit critique: P5 H5 E4 S5 R5 V5 · weakest: E, the results table is dense, so hard shadows stay on panels and controls while rows use flat rules and ink fills */
+/* Keyword Press stylesheet.
+   All colours and font families resolve through the tokens in :root below. */
 
 /* ==========================================================================
-   Keyword Press design tokens
+   Keyword Press tokens
    Everything visual resolves through these variables. No literal colours or
    font families appear outside this block.
    ========================================================================== */

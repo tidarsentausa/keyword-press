@@ -17,7 +17,7 @@ export default function SessionStats({ config, results, isRecursive }) {
           : 'Standard';
 
   return (
-    <section className="panel stats-panel" data-impeccable-ignore="hard-offset-shadow" aria-label="Session data">
+    <section className="panel stats-panel" aria-label="Session data">
       <h2 className="panel-title">Session data</h2>
       <div className="stats-split">
         <div>

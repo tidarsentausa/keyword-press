@@ -53,9 +53,6 @@ Run from the repository root.
 | Unit tests | `npm test` (Node test runner, `tests/*.test.js`) |
 | API server with reload | `npm run dev:server` |
 | Vite dev server (proxies `/api` to 8787) | `npm run dev` |
-| Hallmark sloplint | `node <hallmark>/skills/hallmark/scripts/sloplint.mjs src index.html --genre editorial --scope app` |
-| Impeccable detect (source) | `npx impeccable detect src/ index.html` |
-| Impeccable detect (rendered) | `npx impeccable detect http://127.0.0.1:8787` (server must be running) |
 
 There is no linter or formatter configured beyond `npm test` and `npm run build`; match the existing style
 (2-space indent, single quotes, semicolons, ESM).
@@ -72,7 +69,7 @@ src/lib/analysis.js     Topic cloud, n-grams, intent profile, tree grouping
 src/lib/export.js       CSV builder/download, clipboard formats, project save/read
 src/components/         Masthead, SearchForm, StatusBanner, ResultsPanel, MarketIntel, AnalysisPanels,
                         SessionStats, LandingContent, Footer, HistoryDrawer, Modal, modals, ShareButtons, icons
-src/styles.css          Design tokens (:root) + all UI styles (the only stylesheet)
+src/styles.css          CSS tokens (:root) + all UI styles (the only stylesheet)
 shared/locale-data.json Services, regions, languages, alphabets, question/comparison terms, intent dicts, UGC list
 shared/text.js          normalizeText, stemWord, extractTopics, classifyIntent (used by browser and server)
 server/index.js         HTTP server: static dist, security headers, gzip, ETag, /api routes, rate limits
@@ -142,13 +139,12 @@ project JSON files (`{ config, results, history, contextData, timestamp }`).
 - Security headers on every response: CSP (`default-src 'self'`, no inline scripts), `X-Content-Type-Options`,
   `Referrer-Policy`, `X-Frame-Options: DENY`, `Permissions-Policy`. Do not loosen CSP to add a CDN; bundle assets.
 
-## Design system ("Press Room" neubrutalism)
+## UI conventions
 
-The visual identity is intentional and audited. Full reference: `DESIGN.md`. Summary:
+Keep the interface consistent with the existing look. Essentials:
 
 - **Tokens only:** every colour and `font-family` must resolve through `:root` in `src/styles.css`; no literal
-  hex/rgb/named colours or font names in rules. The stamp comment on the first two lines of the stylesheet must
-  stay.
+  hex/rgb/named colours or font names in rules. Keep tokens in `:root` at the top of the stylesheet.
 - **Palette:** `--paper #edf0f5`, `--surface #fbfcfe`, `--ink #15171c`, `--yellow #ffdd3d`, `--blue #2547f5`,
   `--coral #ff6b5a`, `--mint #62e3a7`, `--orange #ff9f43`. Ink sits on every tinted fill.
 - **Shape:** zero border radius, 2px/3px ink borders, unblurred hard shadows (`--shadow-sm` 2px, `--shadow-md`
@@ -164,13 +160,10 @@ The visual identity is intentional and audited. Full reference: `DESIGN.md`. Sum
   opacity + cursor + the native attribute, transitions only on transform/opacity/colour/shadow properties, and a
   `prefers-reduced-motion` fallback.
 - **No card-in-card:** inside `.panel` use borders, bands and flat chips instead of nested bordered boxes.
-  Intentional hard shadows carry `data-impeccable-ignore="hard-offset-shadow"`.
 - **Icons:** one inline SVG set in `src/components/icons.jsx`; every decorative `<svg>` has explicit
   `aria-hidden="true"` and `focusable="false"`. No emoji as icons.
 
-After UI changes run both audits (commands above). Expected state: Hallmark `0 FAIL` (two label-length WARNs are
-known false positives because those controls use `white-space: nowrap`); Impeccable `0` source and `0` rendered
-findings. Update `DESIGN.md` numbers if they legitimately change.
+After UI changes, check the affected screens at desktop and 390px mobile widths.
 
 ## Copy rules
 
@@ -186,7 +179,7 @@ findings. Update `DESIGN.md` numbers if they legitimately change.
 3. If UI changed: manual or Playwright check of seed input, Generate/Stop, filters, sorting, tree view, copy,
    CSV, negative list, allintitle, result preview, market intel, history, project save/load, wide mode and a
    390px mobile viewport (no horizontal overflow).
-4. If UI changed: both design audits are clean or diffs are explained in `DESIGN.md`.
+4. If UI changed: affected screens checked at desktop and a 390px mobile viewport, and the UI conventions above hold.
 5. No secrets, hostnames, IPs, personal paths, `.xyz` links or remote asset URLs were added anywhere.
 6. README / AGENTS.md / `.env.example` updated when behavior, env vars, endpoints or setup steps change.
 
@@ -196,5 +189,5 @@ findings. Update `DESIGN.md` numbers if they legitimately change.
 - Do not expose `HOST=0.0.0.0` by default in code or docs examples without saying it is for containers/PaaS.
 - Do not disable rate limiting, CSP, `TRUST_PROXY` validation or the static path traversal checks.
 - Do not commit `node_modules`, `.env`, logs, Playwright artifacts or screenshots that show private data.
-- Do not reintroduce the original dark theme, glow effects, emoji icons, icon-tile feature cards or tracked
-  uppercase labels; this project's identity is the Press Room neubrutalist system.
+- Do not reintroduce glow effects, emoji icons, icon-tile feature cards, nested cards or tracked uppercase
+  labels; the interface has moved past those patterns.

@@ -99,7 +99,6 @@ export function AllintitleModal({ keywords, onClose }) {
             target="_blank"
             rel="noopener noreferrer"
             className="allintitle-link"
-            data-impeccable-ignore="hard-offset-shadow"
             title={keyword}
           >
             allintitle:&quot;{keyword}&quot;

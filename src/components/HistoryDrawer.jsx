@@ -16,7 +16,7 @@ export default function HistoryDrawer({ open, history, onClose, onRestore, onDel
   return (
     <div className="drawer-root" role="dialog" aria-modal="true" aria-label="Search history">
       <div className="drawer-backdrop" onClick={onClose} />
-      <aside className="drawer-panel" data-impeccable-ignore="hard-offset-shadow">
+      <aside className="drawer-panel">
         <div className="drawer-head">
           <h2 className="drawer-title">History</h2>
           <button type="button" className="icon-btn" onClick={onClose} aria-label="Close history">
@@ -34,7 +34,6 @@ export default function HistoryDrawer({ open, history, onClose, onRestore, onDel
               <div
                 key={entry.id}
                 className="history-card"
-                data-impeccable-ignore="hard-offset-shadow"
                 role="button"
                 tabIndex={0}
                 onClick={() => onRestore(entry)}

@@ -195,7 +195,6 @@ export default function ResultsPanel({
   return (
     <div
       className={`panel results-panel ${isSearching ? 'is-searching' : ''} ${isFullWidth ? 'is-full' : ''} ${isEmpty ? 'is-empty' : ''}`}
-      data-impeccable-ignore="hard-offset-shadow"
     >
       {previewKeyword && <SerpPreviewModal keyword={previewKeyword} onClose={() => setPreviewKeyword(null)} />}
       {modal === 'negative' && <NegativeListModal keywords={selectedKeywords} onClose={() => setModal('none')} />}

@@ -4,14 +4,14 @@ export default function StatusBanner({ isSearching, progress, error, notice, onD
   return (
     <>
       {error && (
-        <div className="status-banner status-error" data-impeccable-ignore="hard-offset-shadow" role="alert">
+        <div className="status-banner status-error" role="alert">
           <WarningIcon className="icon icon-sm" />
           <span>{error}</span>
         </div>
       )}
 
       {notice && (
-        <div className="status-banner status-notice" data-impeccable-ignore="hard-offset-shadow" role="status">
+        <div className="status-banner status-notice" role="status">
           <InfoIcon className="icon icon-sm" />
           <span>{notice}</span>
           <button type="button" className="icon-btn status-dismiss" onClick={onDismissNotice} aria-label="Dismiss message">
@@ -21,7 +21,7 @@ export default function StatusBanner({ isSearching, progress, error, notice, onD
       )}
 
       {isSearching && (
-        <div className="status-banner status-active" data-impeccable-ignore="hard-offset-shadow" role="status" aria-live="polite">
+        <div className="status-banner status-active" role="status" aria-live="polite">
           <SpinnerIcon className="icon icon-sm spin" />
           <span className="status-title">Scraping autocomplete</span>
           <span className="status-chip">{progress.completed} queries done</span>

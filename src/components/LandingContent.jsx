@@ -89,7 +89,7 @@ export default function LandingContent() {
           <h2 className="section-title">How it works</h2>
           <p className="section-lede">Three moves from one seed to a ranked sheet of keywords.</p>
         </div>
-        <ol className="steps-grid" data-impeccable-ignore="hard-offset-shadow">
+        <ol className="steps-grid">
           {STEPS.map((step) => (
             <li key={step.n} className="step-cell">
               <span className="step-number" aria-hidden="true">
@@ -120,7 +120,7 @@ export default function LandingContent() {
         <div className="section-head">
           <h2 className="section-title">Questions, answered</h2>
         </div>
-        <div className="faq-list" data-impeccable-ignore="hard-offset-shadow">
+        <div className="faq-list">
           {FAQ_ITEMS.map((item, index) => {
             const isOpen = openFaq === index;
             return (

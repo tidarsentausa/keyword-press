@@ -19,7 +19,7 @@ that tool. The name, visual identity and codebase are new, and this project is n
 by the original author. Attribution lives here in the README and in the first commit; the interface itself
 carries no third-party branding.
 
-## Self-contained by design
+## Self-contained
 
 - **Prebuilt app included.** The production bundle lives in `dist/` in this repository. A fresh clone runs with
   `node server/index.js` (Node.js 20 or newer). No `npm install`, no build step, no registry access needed on
@@ -70,34 +70,6 @@ carries no third-party branding.
 **Landing page and extras**
 - How it works, what you get, FAQ accordion, privacy policy and terms modals.
 - Bookmark / PWA install button, web app manifest, self-hosted fonts, full mobile layout.
-
----
-
-## Design: "Press Room" neubrutalism
-
-Keyword Press looks nothing like a dark terminal or a default SaaS template, on purpose. The identity is a print
-shop: cool paper stock, heavy ink rules, hard offset shadows, sharp corners, an acid-yellow hero slab, electric
-blue signal and coral alerts, set in condensed industrial display type.
-
-- **Display:** Big Shoulders Display 900. **Body and UI:** Archivo (variable, 500/700). **Data:** JetBrains Mono
-  (keyword strings, numbers, CSV).
-- **Tokens only:** every colour and font resolves through `:root` in `src/styles.css`. Zero gradients, glows,
-  blur filters or glass panels; radius is 0 everywhere; shadows are `Xpx Ypx 0 ink`.
-- **Labels are sentence case and untracked.** Uppercase is reserved for the wordmark and display headings.
-- **No emoji icons, no icon-tile feature cards, no cards inside cards.** Inline SVG icons from one hand-drawn set.
-- **Accessible by default:** visible `:focus-visible` rings, 4.5:1 text contrast, 12px minimum functional text,
-  reduced-motion fallback, no horizontal scroll from 320px to 1920px.
-
-The system is documented in [`DESIGN.md`](DESIGN.md). The redesign was swept with two open-source design linters:
-
-| Tool | Before (first build) | After (Press Room) |
-| --- | --- | --- |
-| [Hallmark](https://github.com/Nutlope/hallmark) `sloplint` | 271 FAIL, 111 REFLEX, 22 WARN | **0 FAIL, 2 WARN** (both confirmed benign) |
-| [Impeccable](https://github.com/pbakaus/impeccable) `detect` | 24 findings | **0 source, 0 rendered** |
-
-The two remaining Hallmark warnings are length heuristics on "Fetch market intel" and "Copy phrase match"; both
-controls already carry `white-space: nowrap` and never wrap. Intentional neubrutalist hard shadows are waived in
-markup with Impeccable's documented `data-impeccable-ignore="hard-offset-shadow"` attribute.
 
 ---
 
@@ -400,7 +372,7 @@ for suggestions, 5 minutes for market data) and rate-limit counters live in memo
 - [ ] Rate limits suit your traffic (defaults are generous for a single team, modest for the open internet).
 - [ ] Health endpoint monitored; logs reviewed; no seed keywords appear in logs.
 - [ ] No `.env` or local files were committed. The only tracked build output is `dist/`.
-- [ ] Audit outputs from Hallmark and Impeccable are still clean after any UI change.
+- [ ] Interface changes were checked on desktop and a 390px wide viewport.
 
 ---
 
@@ -471,8 +443,8 @@ caching, pacing, retries and per-IP limits, and keeps the browser talking only t
 
 ## Differences from the original Keyword Sheeter
 
-- **New identity and UI:** Keyword Press with the Press Room neubrutalist design system instead of the dark
-  terminal look. Attribution to Keyword Sheeter is kept in this README and the first commit, not in the app UI.
+- **New name, brand and interface:** Keyword Press is an independent rebuild. Attribution to Keyword Sheeter is
+  kept in this README and the first commit, not in the app UI.
 - **English UI**; all 34 data languages remain selectable. The original shipped partial UI translations.
 - **No analytics, tracking, ads or cookie banner.** No cookies are set; history lives in localStorage.
 - **Bugs fixed:** tree view grouped everything under "Others" because of a case mismatch; the score bar was never
@@ -498,9 +470,9 @@ caching, pacing, retries and per-IP limits, and keeps the browser talking only t
 
 ## Contributing
 
-Issues and pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup and the design-system
-checklist, and [`AGENTS.md`](AGENTS.md) for a detailed guide to the architecture, conventions and audit commands
-used by coding agents.
+Issues and pull requests are welcome. See [`CONTRIBUTING.md`](CONTRIBUTING.md) for setup and contribution
+guidelines, and [`AGENTS.md`](AGENTS.md) for a detailed guide to the architecture, conventions and checks used by
+coding agents.
 
 ## License
 
@@ -511,7 +483,5 @@ used by coding agents.
 - **Inspiration:** Keyword Sheeter (`keywordsheeter.xyz`) by Batu, archived copy referenced via the Internet
   Archive Wayback Machine capture of 2026-01-09. Feature set and workflow follow that tool; this project is an
   independent rebuild and is not affiliated with or endorsed by the original author.
-- **Design audit tooling:** [Nutlope/hallmark](https://github.com/Nutlope/hallmark) and
-  [pbakaus/impeccable](https://github.com/pbakaus/impeccable), both open source.
 - **Fonts:** Big Shoulders Display, Archivo and JetBrains Mono (SIL Open Font License), self-hosted via
   `@fontsource`.
