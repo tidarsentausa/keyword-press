@@ -1,0 +1,40 @@
+{
+  "name": "keyword-press",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Keyword Press: long-tail keyword research from live autocomplete. Free, self-hostable, no tracking.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:server": "node --watch server/index.js",
+    "build": "vite build",
+    "start": "node server/index.js",
+    "preview": "npm run build && node server/index.js",
+    "test": "node --test tests/"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/big-shoulders-display": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.3"
+  },
+  "keywords": [
+    "keyword-research",
+    "seo",
+    "autocomplete",
+    "google-autocomplete",
+    "youtube-tags",
+    "content-marketing",
+    "neubrutalism",
+    "self-hosted"
+  ],
+  "license": "MIT"
+}

@@ -1,0 +1,22 @@
+# Dependencies (only needed for development and rebuilding)
+node_modules/
+
+# Local environment
+.env
+.env.local
+.env.*.local
+
+# Logs and OS noise
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Tests and audits
+coverage/
+playwright-report/
+test-results/
+.hallmark/
+
+# Note: dist/ is intentionally tracked so a fresh clone runs with `node server/index.js`
+# without installing packages or building. Run `npm run build` after frontend edits.
