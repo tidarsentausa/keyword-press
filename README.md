@@ -296,17 +296,19 @@ HTTP on a LAN address the copy buttons fall back to a legacy method, and “Inst
 ### 5. Optional: private access on a tailnet
 
 If you only need access from your own devices, skip the public reverse proxy and use Tailscale Serve, which
-terminates HTTPS with a valid certificate and keeps the app off the public internet:
+terminates HTTPS with a valid certificate and keeps the app off the public internet. Use a dedicated HTTPS port
+rather than 443: browsers silently upgrade `http://` to `https://`, so claiming 443 on a hostname that already
+serves another app (Forgejo, Gitea, a dashboard) would shadow that app.
 
 ```bash
-tailscale serve --bg --https=443 http://127.0.0.1:8787
-# -> https://<machine>.<tailnet>.ts.net/   (tailnet only, not Funnel/public)
-tailscale serve status           # inspect mappings
-tailscale serve --https=443 off  # remove this mapping
+tailscale serve --bg --https=8787 http://127.0.0.1:8787
+# -> https://<machine>.<tailnet>.ts.net:8787/   (tailnet only, not Funnel/public)
+tailscale serve status            # inspect mappings
+tailscale serve --https=8787 off  # remove this mapping
 ```
 
-Devices need the Tailscale app connected to the same tailnet and must open the `https://` URL explicitly. Keep
-`HOST=127.0.0.1`; only Tailscale Serve talks to the app.
+Devices need the Tailscale app connected to the same tailnet and must open the `https://` URL with the port
+explicitly. Keep `HOST=127.0.0.1`; only Tailscale Serve talks to the app.
 
 ### 6. Deploy on a PaaS (Render, Railway, Fly.io, and similar)
 
