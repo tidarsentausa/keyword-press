@@ -27,6 +27,15 @@ export default function Footer({ onOpenLegal }) {
               Back to top
             </a>
           </div>
+          <nav className="footer-partners" aria-label="Partners">
+            <span className="footer-partners-label">Partners</span>
+            <a className="footer-link" href="https://urbanidea.id" target="_blank" rel="noopener">
+              UrbanIdea.id
+            </a>
+            <a className="footer-link" href="https://essentialgear.id" target="_blank" rel="noopener">
+              EssentialGear.id
+            </a>
+          </nav>
           <ShareButtons layout="footer" />
         </div>
       </div>
