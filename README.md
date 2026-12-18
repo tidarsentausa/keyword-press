@@ -111,7 +111,7 @@ Other scripts:
 
 ```bash
 npm run build        # rebuild dist/ (commit the regenerated files -- dist/ is tracked)
-npm test             # 27 unit tests (node --test)
+npm test             # 28 unit tests (node --test)
 npm start            # production server from dist/
 ```
 

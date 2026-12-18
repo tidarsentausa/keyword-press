@@ -1,9 +1,24 @@
 import data from '../../shared/locale-data.json' with { type: 'json' };
 
+const byLabel = (a, b) => a.label.localeCompare(b.label, 'en', { sensitivity: 'base' });
+
 export const SERVICES = data.services;
-export const REGIONS = data.regions;
-export const LANGUAGES = data.languages;
+export const LANGUAGES = [...data.languages].sort(byLabel);
 export const PREPOSITIONS = data.prepositions;
+
+// Regions read alphabetically with Global / Default pinned first. Entries sharing a value
+// (the source list repeats "us" as both Global / Default and United States) collapse to one option.
+const seenRegionValues = new Set();
+const uniqueRegions = data.regions.filter((region) => {
+  if (seenRegionValues.has(region.value)) return false;
+  seenRegionValues.add(region.value);
+  return true;
+});
+const globalRegion = uniqueRegions.find((region) => region.label === 'Global / Default');
+export const REGIONS = [
+  ...(globalRegion ? [globalRegion] : []),
+  ...uniqueRegions.filter((region) => region !== globalRegion).sort(byLabel),
+];
 
 export function getAlphabet(lang) {
   const alphabet = data.alphabet[lang];
