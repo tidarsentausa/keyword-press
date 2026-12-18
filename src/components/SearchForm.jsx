@@ -71,20 +71,6 @@ export default function SearchForm({
             </span>
           </div>
         </div>
-
-        <div className="generate-cell">
-          {isSearching ? (
-            <button type="button" className="btn btn-danger btn-xl btn-stop" onClick={onStop}>
-              <StopIcon className="icon icon-sm" />
-              Stop job
-            </button>
-          ) : (
-            <button type="submit" className="btn btn-primary btn-xl" disabled={!canSearch}>
-              <SearchIcon className="icon icon-sm" />
-              Generate keywords
-            </button>
-          )}
-        </div>
       </div>
 
       <div className="press-form-options">
@@ -232,6 +218,20 @@ export default function SearchForm({
             <DownloadIcon className="icon icon-sm" />
             Save project
           </button>
+        </div>
+
+        <div className="press-form-submit">
+          {isSearching ? (
+            <button type="button" className="btn btn-danger btn-generate" onClick={onStop}>
+              <StopIcon className="icon" />
+              Stop job
+            </button>
+          ) : (
+            <button type="submit" className="btn btn-primary btn-generate" disabled={!canSearch}>
+              <SearchIcon className="icon" />
+              Generate keywords
+            </button>
+          )}
         </div>
       </div>
     </form>
