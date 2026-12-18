@@ -13,7 +13,7 @@ and no tracking.
 
 ## Credit and lineage
 
-Keyword Press is an independent rebuild **inspired by [Keyword Sheeter](https://keywordsheeter.xyz)**
+Keyword Press is an independent rebuild **inspired by Keyword Sheeter XYZ**
 (`keywordsheeter.xyz`), originally created by Batu. The workflow, feature set and data-source choices follow
 that tool. The name, visual identity and codebase are new, and this project is not affiliated with or endorsed
 by the original author. Attribution lives here in the README and in the first commit; the interface itself
