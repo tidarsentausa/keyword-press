@@ -11,6 +11,8 @@ and no tracking.
 | --- | --- |
 | ![Keyword Press results](docs/screenshot-results.png) | ![Keyword Press on mobile](docs/screenshot-mobile.png) |
 
+![Keyword Press in dark mode](docs/screenshot-dark.png)
+
 ## Credit and lineage
 
 Keyword Press is an independent rebuild **inspired by Keyword Sheeter XYZ**
@@ -69,6 +71,7 @@ carries no third-party branding.
 
 **Landing page and extras**
 - How it works, what you get, FAQ accordion, privacy policy and terms modals.
+- Light and dark themes with a masthead toggle. Your choice is remembered; first visits follow the system setting.
 - Bookmark / PWA install button, web app manifest, self-hosted fonts, full mobile layout.
 
 ---

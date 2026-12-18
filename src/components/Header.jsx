@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { BookmarkIcon, ClockIcon, InstallIcon, PressMarkIcon } from './icons.jsx';
+import { BookmarkIcon, ClockIcon, InstallIcon, MoonIcon, PressMarkIcon, SunIcon } from './icons.jsx';
 
 function BookmarkButton() {
   const [toast, setToast] = useState('');
@@ -64,7 +64,10 @@ function BookmarkButton() {
   );
 }
 
-export default function Header({ onOpenHistory }) {
+export default function Header({ onOpenHistory, theme = 'light', onToggleTheme }) {
+  const isDark = theme === 'dark';
+  const themeAction = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+
   return (
     <header className="masthead">
       <div className="container masthead-inner">
@@ -78,6 +81,16 @@ export default function Header({ onOpenHistory }) {
         </a>
         <nav className="masthead-nav" aria-label="Main">
           <BookmarkButton />
+          <button
+            type="button"
+            className="masthead-link theme-toggle"
+            onClick={onToggleTheme}
+            aria-label={themeAction}
+            title={themeAction}
+          >
+            {isDark ? <SunIcon className="icon icon-sm" /> : <MoonIcon className="icon icon-sm" />}
+            <span className="theme-toggle-label">{isDark ? 'Light' : 'Dark'}</span>
+          </button>
           <button type="button" className="masthead-link" onClick={onOpenHistory}>
             <ClockIcon className="icon icon-sm" />
             <span>History</span>

@@ -35,6 +35,15 @@
   --orange: #ff9f43;
   --orange-soft: #ffddb8;
 
+  /* Fixed inks for bright accent fills and the dark chrome bars */
+  --on-accent: #15171c;
+  --on-accent-soft: #2b2f3a;
+  --on-blue: #fbfcfe;
+  --bar-bg: #15171c;
+  --bar-text: #fbfcfe;
+  --bar-muted: #c3c9d6;
+  --blue-ink: #2547f5;
+
   /* Interaction */
   --focus: #15171c;
   --focus-on-dark: #ffdd3d;
@@ -80,6 +89,42 @@
   --ease: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Dark theme: the night press. Bright signal fills keep fixed dark ink; soft tints become
+   deep tinted fills that carry light text. The mock search result stays a light result page. */
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #0f1116;
+  --paper-2: #181b23;
+  --surface: #161920;
+  --surface-2: #20242e;
+  --ink: #eef0f5;
+  --ink-soft: #c3c9d6;
+  --muted: #9aa2b1;
+  --muted-on-ink: #a9b0bf;
+  --placeholder: #8f97a7;
+  --line-soft: #3a4150;
+  --line-faint: #2a303b;
+  --yellow: #ffdd3d;
+  --yellow-soft: #3d3414;
+  --blue: #3f5cff;
+  --blue-soft: #1f2c61;
+  --blue-wash: #1a2653;
+  --coral: #ff6b5a;
+  --coral-soft: #4b201c;
+  --mint: #62e3a7;
+  --mint-soft: #153a2b;
+  --orange: #ff9f43;
+  --orange-soft: #422b15;
+  --focus: #eef0f5;
+  --focus-on-dark: #ffdd3d;
+  --row-hover: #252a35;
+  --overlay: rgba(3, 4, 7, 0.78);
+  --blue-ink: #96abff;
+  --bar-bg: #1b1f28;
+  --bar-text: #f4f6fa;
+  --bar-muted: #a9b0bf;
+}
+
 /* ==========================================================================
    Base
    ========================================================================== */
@@ -111,7 +156,7 @@ body {
 
 ::selection {
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 :focus-visible {
@@ -227,8 +272,8 @@ fieldset {
    Masthead
    ========================================================================== */
 .masthead {
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--bar-bg);
+  color: var(--bar-text);
   border-bottom: var(--border-thick) solid var(--ink);
 }
 .masthead-inner {
@@ -247,7 +292,7 @@ fieldset {
   align-items: center;
   gap: 12px;
   min-width: 0;
-  color: var(--surface);
+  color: var(--bar-text);
   text-decoration: none;
 }
 .brand-mark {
@@ -258,9 +303,9 @@ fieldset {
   align-items: center;
   justify-content: center;
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
   border: var(--border) solid var(--ink);
-  box-shadow: 2px 2px 0 var(--paper);
+  box-shadow: 2px 2px 0 var(--bar-text);
 }
 .brand-mark .icon {
   width: 20px;
@@ -273,14 +318,14 @@ fieldset {
   line-height: 1.04;
   letter-spacing: 0.01em;
   text-transform: uppercase;
-  color: var(--surface);
+  color: var(--bar-text);
   white-space: nowrap;
 }
 .wordmark-block {
   display: inline-block;
   padding: 0 8px;
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 .masthead-nav {
   display: flex;
@@ -295,7 +340,7 @@ fieldset {
   padding: 8px 12px;
   border: var(--border) solid var(--transparent);
   background: var(--transparent);
-  color: var(--surface);
+  color: var(--bar-text);
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: var(--w-bold);
@@ -306,7 +351,7 @@ fieldset {
 }
 .masthead-link:hover {
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 .masthead-bookmark {
   border-color: var(--yellow);
@@ -323,7 +368,7 @@ fieldset {
   width: 232px;
   padding: 12px;
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
   border: var(--border) solid var(--ink);
   box-shadow: var(--shadow-md);
   font-size: var(--text-sm);
@@ -338,7 +383,7 @@ fieldset {
    ========================================================================== */
 .hero {
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
   border-bottom: var(--border-thick) solid var(--ink);
   padding: 40px 0 56px;
 }
@@ -354,7 +399,7 @@ fieldset {
   line-height: 1.02;
   letter-spacing: var(--track-display);
   text-transform: uppercase;
-  color: var(--ink);
+  color: var(--on-accent);
   text-wrap: balance;
   overflow-wrap: break-word;
   min-width: 0;
@@ -365,7 +410,7 @@ fieldset {
   font-size: var(--text-md);
   font-weight: var(--w-body);
   line-height: 1.55;
-  color: var(--ink-soft);
+  color: var(--on-accent-soft);
 }
 .wide-search {
   padding: 24px 0 0;
@@ -455,7 +500,7 @@ fieldset {
   pointer-events: none;
 }
 .seed-mark.is-wildcard {
-  color: var(--blue);
+  color: var(--blue-ink);
   font-family: var(--font-mono);
   font-size: 26px;
   line-height: 1;
@@ -483,6 +528,7 @@ fieldset {
 }
 .btn:hover:not(:disabled) {
   background: var(--yellow);
+  color: var(--on-accent);
   transform: translate(-1px, -1px);
   box-shadow: 3px 3px 0 var(--ink);
 }
@@ -497,21 +543,21 @@ fieldset {
 }
 .btn-primary {
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 .btn-primary:hover:not(:disabled) {
   background: var(--blue);
-  color: var(--surface);
+  color: var(--on-blue);
 }
 .btn-ghost {
   background: var(--surface);
 }
 .btn-danger {
   background: var(--coral);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 .btn-danger:hover:not(:disabled) {
-  background: var(--ink);
+  background: var(--on-accent);
   color: var(--yellow);
 }
 .btn-danger-soft {
@@ -519,6 +565,7 @@ fieldset {
 }
 .btn-danger-soft:hover:not(:disabled) {
   background: var(--coral);
+  color: var(--on-accent);
 }
 .btn-block {
   width: 100%;
@@ -682,6 +729,7 @@ fieldset {
 }
 .segmented-option.is-chosen {
   background: var(--yellow);
+  color: var(--on-accent);
 }
 .segmented-option:has(input:focus-visible) {
   outline: 3px solid var(--focus);
@@ -745,6 +793,7 @@ fieldset {
 }
 .switch.is-on .switch-knob {
   transform: translateX(20px);
+  background: var(--on-accent);
 }
 .switch-label {
   font-size: var(--text-sm);
@@ -804,7 +853,7 @@ fieldset {
   height: 20px;
   border: var(--border) solid var(--ink);
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
   font-family: var(--font-mono);
   font-weight: 500;
   line-height: 1;
@@ -893,6 +942,7 @@ fieldset {
 }
 .status-chip-strong {
   background: var(--yellow);
+  color: var(--on-accent);
 }
 .status-dismiss,
 .status-stop {
@@ -946,7 +996,7 @@ fieldset {
   padding: 4px 8px;
   border: var(--border) solid var(--ink);
   background: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
   font-size: var(--text-xs);
   font-weight: var(--w-bold);
   line-height: 1.2;
@@ -955,7 +1005,7 @@ fieldset {
 .flash-msg {
   font-size: var(--text-xs);
   font-weight: var(--w-bold);
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 .results-top-actions {
   display: flex;
@@ -996,6 +1046,7 @@ fieldset {
 }
 .dropdown-item:hover {
   background: var(--yellow);
+  color: var(--on-accent);
 }
 .segmented-btn {
   display: inline-flex;
@@ -1016,6 +1067,7 @@ fieldset {
 }
 .segmented-btn.is-active {
   background: var(--yellow);
+  color: var(--on-accent);
 }
 
 .results-filters {
@@ -1119,12 +1171,12 @@ fieldset {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: var(--ink);
+  background: var(--bar-bg);
 }
 .results-table th {
   padding: 12px;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--bar-bg);
+  color: var(--bar-text);
   font-family: var(--font-body);
   font-size: var(--text-xs);
   font-weight: var(--w-bold);
@@ -1194,7 +1246,7 @@ fieldset {
   width: 16px;
   height: 16px;
   margin: 0;
-  accent-color: var(--blue);
+  accent-color: var(--blue-ink);
   cursor: pointer;
   vertical-align: middle;
 }
@@ -1257,6 +1309,7 @@ fieldset {
 .icon-btn:hover {
   background: var(--yellow);
   border-color: var(--ink);
+  color: var(--on-accent);
 }
 
 .badge {
@@ -1393,7 +1446,7 @@ fieldset {
   color: var(--ink);
 }
 .panel-title .icon {
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 .panel-subtitle {
   margin-top: 4px;
@@ -1595,7 +1648,7 @@ fieldset {
   color: var(--ink);
 }
 .topic-word.is-lead {
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 .ngram-list {
   list-style: none;
@@ -1810,7 +1863,7 @@ fieldset {
   font-size: 56px;
   font-weight: var(--w-display);
   line-height: 1;
-  color: var(--blue);
+  color: var(--blue-ink);
   font-variant-numeric: tabular-nums lining-nums;
 }
 .step-title {
@@ -1910,8 +1963,8 @@ fieldset {
    ========================================================================== */
 .site-footer {
   padding: 32px 0 40px;
-  background: var(--ink);
-  color: var(--surface);
+  background: var(--bar-bg);
+  color: var(--bar-text);
   border-top: var(--border-thick) solid var(--ink);
 }
 .footer-inner {
@@ -1929,7 +1982,7 @@ fieldset {
   min-width: 0;
 }
 .brand-mark-footer {
-  box-shadow: 2px 2px 0 var(--surface);
+  box-shadow: 2px 2px 0 var(--bar-text);
 }
 .footer-wordmark {
   font-family: var(--font-display);
@@ -1937,14 +1990,14 @@ fieldset {
   font-weight: var(--w-display);
   line-height: 1.04;
   text-transform: uppercase;
-  color: var(--surface);
+  color: var(--bar-text);
 }
 .footer-tagline {
   max-width: 44ch;
   margin-top: 8px;
   font-size: var(--text-sm);
   line-height: 1.55;
-  color: var(--muted-on-ink);
+  color: var(--bar-muted);
 }
 .footer-side {
   display: flex;
@@ -1962,7 +2015,7 @@ fieldset {
   padding: 4px 0;
   border: 0;
   background: var(--transparent);
-  color: var(--surface);
+  color: var(--bar-text);
   font-family: var(--font-body);
   font-size: var(--text-sm);
   font-weight: var(--w-bold);
@@ -1986,7 +2039,7 @@ fieldset {
 .footer-partners-label {
   font-size: var(--text-xs);
   line-height: 1.3;
-  color: var(--muted-on-ink);
+  color: var(--bar-muted);
 }
 .share-row {
   display: flex;
@@ -2012,6 +2065,7 @@ fieldset {
 }
 .share-btn-inline:hover {
   background: var(--yellow);
+  color: var(--on-accent);
 }
 .share-btn-inline:active {
   transform: translate(2px, 2px);
@@ -2019,14 +2073,14 @@ fieldset {
 .share-btn-footer {
   width: 40px;
   height: 40px;
-  border-color: var(--surface);
+  border-color: var(--bar-text);
   background: var(--transparent);
-  color: var(--surface);
+  color: var(--bar-text);
 }
 .share-btn-footer:hover {
   background: var(--yellow);
   border-color: var(--yellow);
-  color: var(--ink);
+  color: var(--on-accent);
 }
 
 /* ==========================================================================
@@ -2262,6 +2316,7 @@ fieldset {
 }
 .allintitle-link:hover {
   background: var(--yellow);
+  color: var(--on-accent);
   transform: translate(-1px, -1px);
 }
 .legal-copy h3 {
@@ -2357,7 +2412,7 @@ fieldset {
   line-height: 1.55;
 }
 .serp-tip .icon {
-  color: var(--blue);
+  color: var(--blue-ink);
 }
 .serp-tip p {
   min-width: 0;
@@ -2521,6 +2576,18 @@ fieldset {
   }
   .masthead-bookmark span {
     display: none;
+  }
+  .theme-toggle-label {
+    display: none;
+  }
+  .wordmark {
+    font-size: 20px;
+  }
+  .masthead-nav {
+    gap: 4px;
+  }
+  .masthead-link {
+    padding: 8px 6px;
   }
   .press-form-actions {
     width: 100%;

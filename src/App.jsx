@@ -12,6 +12,7 @@ import HistoryDrawer from './components/HistoryDrawer.jsx';
 import { LegalModal } from './components/modals.jsx';
 import { generateKeywords } from './lib/engine.js';
 import { readProjectFile, saveProjectFile } from './lib/export.js';
+import { applyTheme, getInitialTheme, storeTheme } from './lib/theme.js';
 
 const DEFAULT_CONFIG = {
   seed: '',
@@ -37,9 +38,21 @@ export default function App() {
   const [showHistory, setShowHistory] = useState(false);
   const [legalModal, setLegalModal] = useState(null);
   const [isWide, setIsWide] = useState(false);
+  const [theme, setTheme] = useState(() => getInitialTheme());
 
   const abortRef = useRef(null);
   const resultsRef = useRef([]);
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  const handleToggleTheme = () => {
+    const next = theme === 'dark' ? 'light' : 'dark';
+    storeTheme(next);
+    applyTheme(next);
+    setTheme(next);
+  };
 
   // Restore history and prefill the seed from ?q= or ?seed= links.
   useEffect(() => {
@@ -212,7 +225,7 @@ export default function App() {
 
   return (
     <div className="app" id="top">
-      <Header onOpenHistory={() => setShowHistory(true)} />
+      <Header onOpenHistory={() => setShowHistory(true)} theme={theme} onToggleTheme={handleToggleTheme} />
 
       <main className="main">
         {!isWide ? (
